@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norindell — Windows için dinamik ada</title>
+<meta name="description" content="Norindell, Windows 10 ve 11 için bir dinamik ada. Müzik, bildirimler ve cihaz pilleri tek yerde. Yakında Microsoft Store’da.">
+<meta name="theme-color" content="#14142B">
+<meta property="og:title" content="Norindell — Windows için dinamik ada">
+<meta property="og:description" content="Norindell, Windows 10 ve 11 için bir dinamik ada. Müzik, bildirimler ve cihaz pilleri tek yerde. Yakında Microsoft Store’da.">
+<link rel="canonical" href="https://norindell.com/">
+<link rel="alternate" hreflang="tr" href="https://norindell.com/">
+<link rel="alternate" hreflang="en" href="https://norindell.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://norindell.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norindell">
+<meta property="og:url" content="https://norindell.com/">
+<meta property="og:image" content="https://norindell.com/assets/shots/tr/island/tab0.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1720">
+<meta property="og:image:height" content="840">
+<meta property="og:image:alt" content="Windows’ta Norindell’in açık müzik ve hava durumu paneli">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css?v=a700c888">
+<link rel="stylesheet" href="assets/demo.css?v=a700c888">
+<script>document.documentElement.classList.add('js');(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let show=new URLSearchParams(location.search).has('intro');
+try{show=show||!sessionStorage.getItem('norindell:intro-seen')}catch(e){}
+if(show)document.documentElement.classList.add('intro')})();</script>
+<script defer src="assets/site.js?v=a700c888"></script>
+</head>
+<body class="p-home">
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="splash" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1"
+  aria-label="Norindell açılışı"
+  data-src="assets/intro.js?v=a700c888">
+<div class="intro-exposure" aria-hidden="true"></div>
+<div class="intro-backdrop" aria-hidden="true"></div>
+<canvas class="intro-canvas" aria-hidden="true"></canvas>
+<div class="intro-controls">
+<button class="intro-enter" type="button">
+<span class="intro-mouse">Devam etmek için ekrana tıkla</span>
+<span class="intro-touch">Devam etmek için ekrana dokun</span>
+<span aria-hidden="true">→</span>
+</button>
+</div>
+<button class="intro-skip" type="button">İntroyu atla</button>
+</div>
+<header class="top"><svg class="flare" viewBox="0 0 48 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H48V64H46C36 64 28 60 22 54C17 47 15 41 14 33C12 18 9 0 0 0Z"/></svg><div class="bar">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="Norindell"></a>
+<button class="menu" type="button" aria-expanded="false" aria-label="Menü"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<nav aria-label="Menü"><a href="ozellikler.html">Özellikler</a><a href="kilavuz.html">Kılavuz</a><a href="performans.html">Performans</a><a href="gizlilik.html">Gizlilik</a><a class="lang" href="en/index.html" lang="en" aria-label="English">EN</a></nav>
+<a class="go" href="mailto:jizou.works@gmail.com?subject=Norindell%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver">E-posta gönder</a>
+</div><svg class="flare right" viewBox="0 0 48 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H48V64H46C36 64 28 60 22 54C17 47 15 41 14 33C12 18 9 0 0 0Z"/></svg></header>
+<main id="main" tabindex="-1">
+<section class="hero center"><div class="wrap hero-copy">
+<p class="eyebrow">Yakında Microsoft Store’da</p>
+<h1>Müzik, bildirimler ve cihaz pilleri <span>Windows’ta tek bir adada</span></h1>
+<p class="lead">Norindell, Windows 10 ve 11 için bir dinamik ada. Ekranın kenarında durur ve ihtiyaç duyduğunda açılır.</p>
+<div class="btns"><a class="btn primary" href="#demo">Demoyu dene</a><a class="btn" href="mailto:jizou.works@gmail.com?subject=Norindell%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver">Yayın haberi için e-posta gönder</a></div>
+</div>
+<div id="demo" class="demo wrap" role="region" aria-labelledby="demo-title" tabindex="-1"
+  data-folder="assets/shots/tr/" data-lang="tr" data-tabs="Ana sayfa|Sözler|Pano|Dosya rafı|Sistem|Cihazlar|Ajanda|Bildirimler|Ekran kaydı|İndirmeler"
+  data-states-src="assets/demo-states.js?v=a700c888" data-demo-src="assets/demo.js?v=a700c888"
+  data-none="Bu adım demoda gösterilemiyor. Bir sekme seçip yeniden dene."
+  data-tray="Sekme kutusu">
+<div class="demo-bar">
+<h2 id="demo-title">Etkileşimli demo</h2>
+<div class="dock demo-quick" role="group" aria-label="Öne çıkan görünümler" inert><button type="button" class="chip" data-go="tab0" aria-pressed="true">Müzik</button><button type="button" class="chip" data-go="tab2" aria-pressed="false">Pano</button><button type="button" class="chip" data-go="tab5" aria-pressed="false">Cihaz pilleri</button></div>
+</div>
+<p class="demo-load sr-only" role="status" data-loading="Demo yükleniyor…" data-error="Etkileşimli demo yüklenemedi. Uygulamanın görüntüsü aşağıda."></p>
+<div class="monitor"><div class="screen">
+<div class="shots"><img class="shot-now" src="assets/shots/tr/island/tab0.jpg?v=a700c888" width="1720" height="840" alt="Açık Norindell paneli. Müzik kontrolü ve hava durumu aynı ekranda." fetchpriority="high">
+<button type="button" class="spot island" aria-label="Adayı aç" hidden></button>
+<canvas class="fx" width="1720" height="840" aria-hidden="true"></canvas>
+<div class="spots"></div></div>
+</div></div>
+<div class="stand" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
+<p class="say" role="status"></p>
+<div class="demo-options">
+<details class="demo-panel-actions" hidden>
+<summary>Panel düğmeleri</summary>
+<div class="dock panel-actions-buttons"></div>
+</details>
+<details class="demo-more" inert>
+<summary>Diğer sekmeler ve görünüm</summary>
+<div class="dock tabsdock" role="group" aria-label="Diğer sekmeler"><button type="button" class="chip" data-go="tab1" aria-pressed="false">Sözler</button><button type="button" class="chip" data-go="tab3" aria-pressed="false">Dosya rafı</button><button type="button" class="chip" data-go="tab4" aria-pressed="false">Sistem</button><button type="button" class="chip" data-go="tab6" aria-pressed="false">Ajanda</button><button type="button" class="chip" data-go="tab7" aria-pressed="false">Bildirimler</button><button type="button" class="chip" data-go="tab8" aria-pressed="false">Ekran kaydı</button><button type="button" class="chip" data-go="tab9" aria-pressed="false">İndirmeler</button></div>
+<div class="dock">
+<div class="seg" role="group" aria-label="Kapalı biçim"><button type="button" data-style="island" aria-pressed="true">Ada</button><button type="button" data-style="notch" aria-pressed="false">Çentik</button></div>
+<div class="seg" role="group" aria-label="Müzik durumu"><button type="button" data-music="playing" aria-pressed="true">Müzik çalıyor</button><button type="button" data-music="none" aria-pressed="false">Müzik yok</button></div>
+<button type="button" class="chip" data-panel>Adayı kapat</button>
+</div>
+</details>
+<details class="demo-note">
+<summary>Demo hakkında</summary>
+<p>Görüntüler Norindell’den alındı. Veriler örnektir, ses çalmaz ve sistem işlemleri canlandırılır. Uygulama varsayılan olarak fare üzerine gelince açılır. Demoda tıklayarak açılır.</p>
+</details>
+</div>
+</div></section>
+<section class="use-cases"><div class="wrap">
+<div class="center"><h2>Adayı ne için kullanabilirsin?</h2></div>
+<ul class="grid"><li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3>Müziği kontrol et</h3><p>Çalan parçayı gör, şarkıyı değiştir ve zamanlı sözleri takip et.</p></li><li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><h3>Kopyaladığını geri bul</h3><p>Metin ve görselleri pano geçmişinden geri al. Dosyaları, ihtiyacın olana kadar adada tut.</p></li><li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2M6 10v4M9.5 10v4"/></svg><h3>Pilleri tek bakışta gör</h3><p>Kablosuz fare, klavye, kulaklık ve oyun kolunun şarjını aynı yerden kontrol et.</p></li></ul>
+<div class="center"><a class="text-link" href="ozellikler.html">Tüm özellikleri gör</a></div>
+</div></section>
+<section class="tight"><div class="wrap"><div class="home-facts"><a href="performans.html">Yaklaşık 3,5 MB · Performans</a><a href="gizlilik.html">Hesap ve telemetri yok · Gizlilik</a><a href="kilavuz.html#cihazlar">Desteklenen cihazlar</a></div></div></section>
+<section><div class="wrap narrow"><h2>Sık sorulanlar</h2><details><summary>Ne zaman çıkacak?</summary><p>Yayın tarihi netleştiğinde burada duyurulacak. Çıktığında haber almak için bize e-posta gönderebilirsin.</p></details><details><summary>Norindell’i nereden edinebilirim?</summary><p>Norindell, yayınlandığında yalnızca Microsoft Store’dan edinilebilecek.</p></details><details><summary>Windows’ta dinamik ada ne işe yarar?</summary><p>Norindell’in akıllı ada görünümü müziği, bildirimleri ve cihaz pillerini ekranın kenarında gösterir. İhtiyacın olduğunda açıp panoya ve diğer kontrollere ulaşabilirsin.</p></details><details><summary>Hangi bilgisayarlarda çalışır?</summary><p>Windows 10 ve 11 (x64). Kurulum yönetici izni istemez; uygulama dosyası yaklaşık 3,5 MB.</p></details><details><summary>Hesap açmam gerekiyor mu?</summary><p>Hayır. API anahtarı ya da oturum açma istemez; telemetri toplamaz.</p></details><details><summary>Oyun oynarken araya girer mi?</summary><p>Oyunlarda ve tam ekran videolarda kendiliğinden gizlenir.</p></details><details><summary>Cihazımın pili görünür mü?</summary><p>Pek çok marka destekleniyor; her model gerçek cihazla denenmedi. <a href="kilavuz.html#cihazlar">Desteklenen cihazlara</a> bak.</p></details><details><summary>Desteklenen diller neler?</summary><p>Türkçe ve İngilizce. Dil Windows'a göre seçilir, ayarlardan değiştirilir.</p></details><details><summary>İnternet bağlantısı gerekiyor mu?</summary><p>Hayır. İnternet yalnızca şarkı sözleri ve hava durumu için kullanılır; ikisi de kapatılabilir.</p></details><details><summary>Ekran paylaşırken görünür mü?</summary><p>Varsayılan olarak görünür; istersen paylaşım ve kayıtlarda gizleyebilirsin.</p></details></div></section>
+<section><div class="wrap"><div class="cta center">
+<h2>Norindell yakında Microsoft Store’da</h2><p class="lead">Windows 10 ve 11 için hazırlanıyor. Yayınlandığında haber almak için bize e-posta gönderebilirsin.</p>
+<div class="btns"><a class="btn primary" href="mailto:jizou.works@gmail.com?subject=Norindell%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver">Yayın haberi için e-posta gönder</a></div>
+<p class="note">E-posta adresin yalnızca yayın haberi için kullanılır: <a href="mailto:jizou.works@gmail.com">jizou.works@gmail.com</a></p></div></div></section>
+</main>
+<footer><div class="wrap"><div class="cols">
+<span>© 2026 Norindell</span>
+<span><a href="gizlilik.html">Gizlilik</a> · <a href="mailto:jizou.works@gmail.com">jizou.works@gmail.com</a></span>
+</div><p>Windows, Microsoft Corporation'ın; Dynamic Island, Apple Inc.'in ticari markasıdır. Anılan diğer ürün adları sahiplerinindir. Norindell bu şirketlerle bağlantılı ya da onların onayladığı bir ürün değildir.</p></div></footer>
+</body>
+</html>

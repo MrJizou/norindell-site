@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norindell — a dynamic island for Windows</title>
+<meta name="description" content="Norindell is a dynamic island for Windows 10 and 11. Music, notifications and device batteries in one place. Coming soon to the Microsoft Store.">
+<meta name="theme-color" content="#14142B">
+<meta property="og:title" content="Norindell — a dynamic island for Windows">
+<meta property="og:description" content="Norindell is a dynamic island for Windows 10 and 11. Music, notifications and device batteries in one place. Coming soon to the Microsoft Store.">
+<link rel="canonical" href="https://norindell.com/en/">
+<link rel="alternate" hreflang="tr" href="https://norindell.com/">
+<link rel="alternate" hreflang="en" href="https://norindell.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://norindell.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Norindell">
+<meta property="og:url" content="https://norindell.com/en/">
+<meta property="og:image" content="https://norindell.com/assets/shots/en/island/tab0.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1720">
+<meta property="og:image:height" content="840">
+<meta property="og:image:alt" content="Norindell’s open music and weather panel on Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=a700c888">
+<link rel="stylesheet" href="../assets/demo.css?v=a700c888">
+<script>document.documentElement.classList.add('js');(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let show=new URLSearchParams(location.search).has('intro');
+try{show=show||!sessionStorage.getItem('norindell:intro-seen')}catch(e){}
+if(show)document.documentElement.classList.add('intro')})();</script>
+<script defer src="../assets/site.js?v=a700c888"></script>
+</head>
+<body class="p-home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="splash" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1"
+  aria-label="Norindell intro"
+  data-src="../assets/intro.js?v=a700c888">
+<div class="intro-exposure" aria-hidden="true"></div>
+<div class="intro-backdrop" aria-hidden="true"></div>
+<canvas class="intro-canvas" aria-hidden="true"></canvas>
+<div class="intro-controls">
+<button class="intro-enter" type="button">
+<span class="intro-mouse">Click anywhere to continue</span>
+<span class="intro-touch">Tap anywhere to continue</span>
+<span aria-hidden="true">→</span>
+</button>
+</div>
+<button class="intro-skip" type="button">Skip intro</button>
+</div>
+<header class="top"><svg class="flare" viewBox="0 0 48 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H48V64H46C36 64 28 60 22 54C17 47 15 41 14 33C12 18 9 0 0 0Z"/></svg><div class="bar">
+<a class="brand" href="index.html"><img src="../assets/logo.svg" alt="Norindell"></a>
+<button class="menu" type="button" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<nav aria-label="Menu"><a href="features.html">Features</a><a href="guide.html">Guide</a><a href="performance.html">Performance</a><a href="privacy.html">Privacy</a><a class="lang" href="../index.html" lang="tr" aria-label="Türkçe">TR</a></nav>
+<a class="go" href="mailto:jizou.works@gmail.com?subject=Tell%20me%20when%20Norindell%20is%20out">Email us</a>
+</div><svg class="flare right" viewBox="0 0 48 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H48V64H46C36 64 28 60 22 54C17 47 15 41 14 33C12 18 9 0 0 0Z"/></svg></header>
+<main id="main" tabindex="-1">
+<section class="hero center"><div class="wrap hero-copy">
+<p class="eyebrow">Coming soon to the Microsoft Store</p>
+<h1>Music, alerts and device batteries <span>in one Windows island</span></h1>
+<p class="lead">Norindell is a dynamic island for Windows 10 and 11. It sits at the edge of your screen and opens when you need it.</p>
+<div class="btns"><a class="btn primary" href="#demo">Try the demo</a><a class="btn" href="mailto:jizou.works@gmail.com?subject=Tell%20me%20when%20Norindell%20is%20out">Email us for launch news</a></div>
+</div>
+<div id="demo" class="demo wrap" role="region" aria-labelledby="demo-title" tabindex="-1"
+  data-folder="../assets/shots/en/" data-lang="en" data-tabs="Home|Lyrics|Clipboard|File shelf|System|Devices|Agenda|Notifications|Recording|Downloads"
+  data-states-src="../assets/demo-states.js?v=a700c888" data-demo-src="../assets/demo.js?v=a700c888"
+  data-none="This step is unavailable in the demo. Choose a tab to try again."
+  data-tray="Tab tray">
+<div class="demo-bar">
+<h2 id="demo-title">Interactive demo</h2>
+<div class="dock demo-quick" role="group" aria-label="Featured views" inert><button type="button" class="chip" data-go="tab0" aria-pressed="true">Music</button><button type="button" class="chip" data-go="tab2" aria-pressed="false">Clipboard</button><button type="button" class="chip" data-go="tab5" aria-pressed="false">Device batteries</button></div>
+</div>
+<p class="demo-load sr-only" role="status" data-loading="Loading demo…" data-error="The interactive demo could not load. A preview is shown below."></p>
+<div class="monitor"><div class="screen">
+<div class="shots"><img class="shot-now" src="../assets/shots/en/island/tab0.jpg?v=a700c888" width="1720" height="840" alt="The open Norindell panel, with music controls and weather together on screen." fetchpriority="high">
+<button type="button" class="spot island" aria-label="Open the island" hidden></button>
+<canvas class="fx" width="1720" height="840" aria-hidden="true"></canvas>
+<div class="spots"></div></div>
+</div></div>
+<div class="stand" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
+<p class="say" role="status"></p>
+<div class="demo-options">
+<details class="demo-panel-actions" hidden>
+<summary>Panel controls</summary>
+<div class="dock panel-actions-buttons"></div>
+</details>
+<details class="demo-more" inert>
+<summary>More tabs and appearance</summary>
+<div class="dock tabsdock" role="group" aria-label="More tabs"><button type="button" class="chip" data-go="tab1" aria-pressed="false">Lyrics</button><button type="button" class="chip" data-go="tab3" aria-pressed="false">File shelf</button><button type="button" class="chip" data-go="tab4" aria-pressed="false">System</button><button type="button" class="chip" data-go="tab6" aria-pressed="false">Agenda</button><button type="button" class="chip" data-go="tab7" aria-pressed="false">Notifications</button><button type="button" class="chip" data-go="tab8" aria-pressed="false">Recording</button><button type="button" class="chip" data-go="tab9" aria-pressed="false">Downloads</button></div>
+<div class="dock">
+<div class="seg" role="group" aria-label="Closed style"><button type="button" data-style="island" aria-pressed="true">Island</button><button type="button" data-style="notch" aria-pressed="false">Notch</button></div>
+<div class="seg" role="group" aria-label="Music state"><button type="button" data-music="playing" aria-pressed="true">Music playing</button><button type="button" data-music="none" aria-pressed="false">No music</button></div>
+<button type="button" class="chip" data-panel>Close the island</button>
+</div>
+</details>
+<details class="demo-note">
+<summary>About the demo</summary>
+<p>Screens were captured from Norindell. The demo uses sample data, plays silently and simulates system actions. The app opens on hover by default. In the demo it opens on click.</p>
+</details>
+</div>
+</div></section>
+<section class="use-cases"><div class="wrap">
+<div class="center"><h2>What can you do with the island?</h2></div>
+<ul class="grid"><li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3>Control your music</h3><p>See what’s playing, skip tracks and follow synced lyrics.</p></li><li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><h3>Find what you copied</h3><p>Retrieve text and images from clipboard history. Keep files on the island until you need them.</p></li><li class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2M6 10v4M9.5 10v4"/></svg><h3>Check batteries at a glance</h3><p>Check your wireless mouse, keyboard, headset and controller in one place.</p></li></ul>
+<div class="center"><a class="text-link" href="features.html">See all features</a></div>
+</div></section>
+<section class="tight"><div class="wrap"><div class="home-facts"><a href="performance.html">About 3.5 MB · Performance</a><a href="privacy.html">No account or telemetry · Privacy</a><a href="guide.html#devices">Supported devices</a></div></div></section>
+<section><div class="wrap narrow"><h2>FAQ</h2><details><summary>When is it coming out?</summary><p>We’ll announce the release date here once it’s confirmed. You can email us for launch news.</p></details><details><summary>Where can I get Norindell?</summary><p>At launch, Norindell will be available exclusively through the Microsoft Store.</p></details><details><summary>What does a dynamic island do on Windows?</summary><p>Norindell’s dynamic island shows your music, notifications and device batteries at the edge of the screen. Open it when you need clipboard history or other controls.</p></details><details><summary>Which computers does it run on?</summary><p>Windows 10 and 11 (x64). Setup needs no administrator rights; the app file is about 3.5 MB.</p></details><details><summary>Do I need an account?</summary><p>No. It needs no API key or sign-in and collects no telemetry.</p></details><details><summary>Does it get in the way while gaming?</summary><p>It hides itself in games and fullscreen video.</p></details><details><summary>Will my device battery show up?</summary><p>Many brands are supported; not every model has been tested on real hardware. See the <a href="guide.html#devices">supported devices</a>.</p></details><details><summary>Which languages are supported?</summary><p>Turkish and English. It follows Windows and can be changed in settings.</p></details><details><summary>Does it need the internet?</summary><p>No. The network is used only for lyrics and weather, and both can be turned off.</p></details><details><summary>Is it visible when I share my screen?</summary><p>By default yes; you can hide it from shares and recordings.</p></details></div></section>
+<section><div class="wrap"><div class="cta center">
+<h2>Norindell is coming to the Microsoft Store</h2><p class="lead">Norindell is coming to Windows 10 and 11. Email us if you’d like to hear when it launches.</p>
+<div class="btns"><a class="btn primary" href="mailto:jizou.works@gmail.com?subject=Tell%20me%20when%20Norindell%20is%20out">Email us for launch news</a></div>
+<p class="note">Your address is used only to tell you about the release: <a href="mailto:jizou.works@gmail.com">jizou.works@gmail.com</a></p></div></div></section>
+</main>
+<footer><div class="wrap"><div class="cols">
+<span>© 2026 Norindell</span>
+<span><a href="privacy.html">Privacy</a> · <a href="mailto:jizou.works@gmail.com">jizou.works@gmail.com</a></span>
+</div><p>Windows is a trademark of Microsoft Corporation and Dynamic Island is a trademark of Apple Inc. Other product names belong to their owners. Norindell is not affiliated with or endorsed by these companies.</p></div></footer>
+</body>
+</html>
