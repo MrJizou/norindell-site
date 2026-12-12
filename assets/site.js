@@ -33,12 +33,14 @@ if (splash && root.classList.contains('intro')) {
   const enter = splash.querySelector('.intro-enter');
   const skip = splash.querySelector('.intro-skip');
   const loadDeadline = setTimeout(dismissIntro, 4000);
+  let endDeadline = 0;
 
   function dismissIntro(completed = false) {
     if (signal.aborted) return;
     const focusWasInIntro = splash.contains(document.activeElement);
     events.abort();
     clearTimeout(loadDeadline);
+    clearTimeout(endDeadline);
     if (!splash.hasAttribute('data-skipping')) splash.dispatchEvent(new Event('norindell:intro-stop'));
     root.classList.remove('intro');
     page.forEach(el => { el.inert = false; });
@@ -76,6 +78,8 @@ if (splash && root.classList.contains('intro')) {
     }
     enter.hidden = true;
     splash.dispatchEvent(new Event('norindell:intro-continue'));
+    // Bazı telefonlarda animasyon son karesine varmadan durabiliyor; kapanış kareye bağlı kalmasın.
+    endDeadline = setTimeout(() => dismissIntro(true), 7500);
   }, { signal });
 
   window.addEventListener('keydown', event => {
@@ -91,6 +95,7 @@ if (splash && root.classList.contains('intro')) {
     }
   }, { signal });
   motion.addEventListener('change', event => { if (event.matches) dismissIntro(); }, { signal });
+  window.addEventListener('pageshow', event => { if (event.persisted) dismissIntro(); }, { signal });
   splash.addEventListener('norindell:intro-complete', () => dismissIntro(true), { signal });
   splash.addEventListener('norindell:intro-failed', () => dismissIntro(), { signal });
   loadScript(splash.dataset.src)
