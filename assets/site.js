@@ -26,6 +26,32 @@ function loadScript(src) {
   });
 }
 
+// Tanı yazısı: yalnız adrese ?tani eklenince görünür; açılışın telefonda nerede kaldığını gösterir.
+if (new URLSearchParams(location.search).has('tani')) {
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;left:4px;right:4px;top:80px;z-index:999;margin:0;padding:8px;font:11px/1.35 monospace;color:#fff;background:rgba(0,0,0,.82);pointer-events:none;white-space:pre-wrap';
+  document.body.append(box);
+  const t0 = performance.now();
+  const lines = [navigator.userAgent];
+  let state = '';
+  const now = () => ((performance.now() - t0) / 1000).toFixed(1);
+  const log = text => { lines.push(now() + ' ' + text); box.textContent = [...lines, state].join('\n'); };
+  window.addEventListener('error', e => log('HATA ' + e.message));
+  window.addEventListener('unhandledrejection', e => log('HATA ' + e.reason));
+  const realError = console.error;
+  console.error = (...a) => { log('HATA ' + a.join(' ')); realError.apply(console, a); };
+  ['click', 'touchend'].forEach(n => document.addEventListener(n, e => log(n + ' ' + (e.target.className?.baseVal ?? e.target.className)), true));
+  ['continue', 'complete', 'failed', 'stop'].forEach(n => splash?.addEventListener('norindell:intro-' + n, () => log(n)));
+  document.addEventListener('norindell:intro-end', () => log('end'));
+  let frames = 0;
+  (function tick() { frames++; requestAnimationFrame(tick); })();
+  setInterval(() => {
+    const s = document.querySelector('.splash');
+    state = `-- ${now()} kare=${frames} html=${root.className} perde=${s ? [...s.attributes].map(a => a.name).filter(n => n.startsWith('data-')).join(',') : 'yok'} overflow=${getComputedStyle(document.body).overflow} y=${Math.round(scrollY)}`;
+    box.textContent = [...lines, state].join('\n');
+  }, 500);
+}
+
 if (splash && root.classList.contains('intro')) {
   const events = new AbortController();
   const { signal } = events;
