@@ -52,21 +52,21 @@ if (new URLSearchParams(location.search).has('tani')) {
   }, 500);
 }
 
-if (splash && root.classList.contains('intro')) {
+// iOS 16 Safari, if bloğu içinde tanımlanan fonksiyondan o bloktaki değişkenleri bulamıyor
+// ("Can't find variable: signal"); bu yüzden açılış ve demo kendi fonksiyonlarında kurulur.
+function startIntro() {
   const events = new AbortController();
   const { signal } = events;
   const page = [...document.querySelectorAll('body > .skip, body > header, body > main, body > footer')].filter(el => !el.inert);
   const enter = splash.querySelector('.intro-enter');
   const skip = splash.querySelector('.intro-skip');
   const loadDeadline = setTimeout(dismissIntro, 4000);
-  let endDeadline = 0;
 
   function dismissIntro(completed = false) {
     if (signal.aborted) return;
     const focusWasInIntro = splash.contains(document.activeElement);
     events.abort();
     clearTimeout(loadDeadline);
-    clearTimeout(endDeadline);
     if (!splash.hasAttribute('data-skipping')) splash.dispatchEvent(new Event('norindell:intro-stop'));
     root.classList.remove('intro');
     page.forEach(el => { el.inert = false; });
@@ -104,8 +104,6 @@ if (splash && root.classList.contains('intro')) {
     }
     enter.hidden = true;
     splash.dispatchEvent(new Event('norindell:intro-continue'));
-    // Bazı telefonlarda animasyon son karesine varmadan durabiliyor; kapanış kareye bağlı kalmasın.
-    endDeadline = setTimeout(() => dismissIntro(true), 7500);
   }, { signal });
 
   window.addEventListener('keydown', event => {
@@ -121,18 +119,17 @@ if (splash && root.classList.contains('intro')) {
     }
   }, { signal });
   motion.addEventListener('change', event => { if (event.matches) dismissIntro(); }, { signal });
-  window.addEventListener('pageshow', event => { if (event.persisted) dismissIntro(); }, { signal });
   splash.addEventListener('norindell:intro-complete', () => dismissIntro(true), { signal });
   splash.addEventListener('norindell:intro-failed', () => dismissIntro(), { signal });
   loadScript(splash.dataset.src)
     .catch(() => { if (!splash.hasAttribute('data-skipping')) dismissIntro(); })
     .finally(() => clearTimeout(loadDeadline));
-} else {
-  splash?.remove();
 }
+if (splash && root.classList.contains('intro')) startIntro();
+else splash?.remove();
 
 const demo = document.querySelector('#demo[data-demo-src]');
-if (demo) {
+function startDemo() {
   const status = demo.querySelector('.demo-load');
 
   async function initDemo() {
@@ -162,6 +159,7 @@ if (demo) {
     initDemo();
   }
 }
+if (demo) startDemo();
 
 if (!still && 'IntersectionObserver' in window) {
   const watcher = new IntersectionObserver(entries => entries.forEach(entry => {

@@ -372,35 +372,17 @@
       if (!frame && !signal.aborted) frame = requestAnimationFrame(render);
     }
 
-    function complete() {
-      splash.dispatchEvent(new Event('norindell:intro-complete'));
-    }
-
     function render(now) {
-      try {
-        draw(now);
-      } catch (error) {
-        console.error('Norindell intro', error);
-        fail();
-      }
-    }
-
-    function draw(now) {
       frame = 0;
       startedAt ??= now;
       const arrival = Math.min(now - startedAt, waitAt);
       if (arrival === waitAt) {
         if (!splash.hasAttribute('data-lit')) splash.setAttribute('data-lit', '');
-        if (splash.hasAttribute('data-continue') && continuedAt === undefined) {
-          continuedAt = now;
-          // Kare döngüsü durursa da açılış süresi dolunca kapanır.
-          const last = setTimeout(complete, endAt - waitAt + 400);
-          signal.addEventListener('abort', () => clearTimeout(last));
-        }
+        if (splash.hasAttribute('data-continue')) continuedAt ??= now;
       }
       const time = continuedAt === undefined ? arrival : waitAt + now - continuedAt;
       if (time >= endAt) {
-        complete();
+        splash.dispatchEvent(new Event('norindell:intro-complete'));
         return;
       }
       ctx.clearRect(0, 0, width, height);
